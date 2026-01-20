@@ -27,4 +27,231 @@ Each header type can be styled differently.
 
 ###### And more
 
-## Hello
+## Text Formatting
+
+This is **bold text** and this is *italic text*.
+
+This is ***bold and italic*** together.
+
+This is ~~strikethrough~~ text.
+
+Here is some `inline code` within a sentence.
+
+## Links
+
+Visit [Quarto](https://quarto.org) for more info.
+
+An automatic link: <https://github.com>
+
+## Lists {.smaller}
+
+### Unordered List
+
+- First item
+- Second item
+  - Nested item
+  - Another nested item
+    - Deeply nested
+- Third item
+
+### Ordered List
+
+1. First step
+2. Second step
+   1. Sub-step A
+   2. Sub-step B
+3. Third step
+
+## Code Blocks
+
+```python
+def hello_world():
+    """A simple greeting function."""
+    message = "Hello, World!"
+    print(message)
+    return message
+
+if __name__ == "__main__":
+    hello_world()
+```
+
+## Code with Highlighting
+
+```{.python code-line-numbers="2-4"}
+def calculate_sum(numbers):
+    total = 0
+    for num in numbers:
+        total += num
+    return total
+```
+
+## Multiple Languages
+
+### JavaScript
+
+```javascript
+const greet = (name) => {
+  console.log(`Hello, ${name}!`);
+};
+
+greet("World");
+```
+
+### R Code
+
+```r
+library(ggplot2)
+
+data <- data.frame(x = 1:10, y = rnorm(10))
+ggplot(data, aes(x, y)) +
+  geom_point() +
+  theme_minimal()
+```
+
+### Bash
+
+```bash
+#!/bin/bash
+echo "Current directory: $(pwd)"
+ls -la | head -5
+```
+
+## Block Quotes
+
+> This is a block quote. It can span multiple lines
+> and should have distinctive styling.
+
+> "The best way to predict the future is to invent it."
+>
+> — Alan Kay
+
+## Callouts
+
+::: {.callout-note}
+This is a note callout for general information.
+:::
+
+::: {.callout-tip}
+This is a tip callout for helpful suggestions.
+:::
+
+::: {.callout-warning}
+This is a warning callout for important cautions.
+:::
+
+::: {.callout-caution}
+This is a caution callout for critical warnings.
+:::
+
+::: {.callout-important}
+This is an important callout for key information.
+:::
+
+## Tables
+
+| Language   | Typing     | Use Case        |
+|------------|------------|-----------------|
+| Python     | Dynamic    | Data Science    |
+| Rust       | Static     | Systems         |
+| JavaScript | Dynamic    | Web Development |
+| Go         | Static     | Cloud/Backend   |
+
+## Incremental Lists
+
+::: {.incremental}
+- First point appears
+- Then the second
+- Finally the third
+:::
+
+## Two Columns
+
+:::: {.columns}
+
+::: {.column width="50%"}
+### Left Column
+
+- Point one
+- Point two
+- Point three
+:::
+
+::: {.column width="50%"}
+### Right Column
+
+```python
+print("Right side code")
+```
+:::
+
+::::
+
+## Math Equations
+
+Inline math: $E = mc^2$
+
+Display math:
+
+$$
+\int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
+$$
+
+## Fragments / Animations
+
+::: {.fragment}
+This appears first
+:::
+
+::: {.fragment .highlight-blue}
+This appears second (highlighted)
+:::
+
+::: {.fragment .fade-in-then-out}
+This fades in then out
+:::
+
+## Speaker Notes
+
+This slide has speaker notes.
+
+::: {.notes}
+These are speaker notes that only appear in presenter view.
+Remember to mention the key points about terminal themes.
+:::
+
+## Colored Text Classes
+
+[Blue text]{.text-blue} and [orange text]{.text-orange}
+
+[Light green text]{.text-light_green} and [red text]{.text-red}
+
+[Purple text]{.text-purple} and [aqua text]{.text-aqua}
+
+## Background Color Test {.bg-blue_gray}
+
+This slide has a custom background color.
+
+## Stacked Headings Slide
+
+### First Point
+Content for first point
+
+### Second Point
+Content for second point
+
+### Third Point
+Content for third point
+
+## Code Output
+
+```{r}
+#| echo: true
+#| eval: true
+lm(mpg ~ disp, data = mtcars)
+```
+
+## Final Slide
+
+### Thank You!
+
+Questions?

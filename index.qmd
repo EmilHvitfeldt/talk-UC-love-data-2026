@@ -1,0 +1,30 @@
+---
+format:
+  revealjs: 
+    theme: [default, styles.scss]
+    width: 1280
+    height: 720
+    include-after-body: 
+      - "all-the-js-code.html"
+pagetitle: Title of Talk
+title: terminal theme
+echo: false
+code-line-numbers: false
+menu: false
+---
+
+# Section
+
+## Headers
+
+Each header type can be styled differently.
+
+### Subheaders
+
+#### And more
+
+##### And more
+
+###### And more
+
+## Hello

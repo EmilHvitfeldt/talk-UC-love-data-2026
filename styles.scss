@@ -1,0 +1,82 @@
+$colors: (
+  "blue": #3085c3,
+  "light_blue": #b4ccff,
+  "blue_gray": #292e42,
+  "aqua": #a5d7e8,
+  "light_green": #a8df8e,
+  "red": #f78ca2,
+  "orange": #ee9322,
+  "purple": #986ee2,
+  "white": #e6e6e6,
+  "black": #2d2d2d,
+  "gray": #d2d2d2,
+  "light_gray": #f0f0f0,
+  "bg": #040312,
+);
+
+/*-- scss:functions --*/
+
+@function theme-color($color) {
+  @return map-get($colors, $color);
+}
+
+/*-- scss:defaults --*/
+
+$body-bg: theme-color("bg");
+$body-color: theme-color("white");
+
+$font-family-sans-serif: monospace;
+
+/*-- scss:rules --*/
+
+@each $name, $color in $colors {
+  .text-#{$name} {
+    color: $color;
+  }
+
+  .bg-#{$name} {
+    background-color: $color;
+  }
+}
+
+.reveal {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: $presentation-font-size-root;
+  }
+
+  h1 {
+    color: theme-color("light_blue");
+  }
+  h2 {
+    color: theme-color("orange");
+  }
+  h3 {
+color: theme-color("blue");
+    &::before {
+      content: "██ ";
+    }
+  }
+  h4 {
+    color: theme-color("light_green");
+    &::before {
+      content: "▓▓▓ ";
+    }
+  }
+  h5 {
+    color: theme-color("red");
+    &::before {
+      content: "▒▒▒▒ ";
+    }
+  }
+  h6 {
+    color: theme-color("gray");
+    &::before {
+      content: "░░░░░ ";
+    }
+  }
+}

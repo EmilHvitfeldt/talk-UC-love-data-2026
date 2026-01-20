@@ -183,3 +183,100 @@ color: theme-color("blue");
     .callout-title { color: theme-color("purple"); }
   }
 }
+
+// Terminal window style for code blocks
+.reveal pre {
+  background-color: theme-color("black");
+  border: 1px solid theme-color("blue_gray");
+  border-radius: 4px;
+  padding-top: 2em;
+  position: relative;
+
+  // Terminal window dots
+  &::before {
+    content: "● ● ●";
+    position: absolute;
+    top: 0.5em;
+    left: 1em;
+    color: theme-color("gray");
+    font-size: 0.6em;
+    letter-spacing: 0.3em;
+  }
+}
+
+// Prompt-style list items
+.reveal ul > li::marker {
+  content: "❯ ";
+  color: theme-color("light_green");
+}
+
+.reveal ol > li::marker {
+  color: theme-color("aqua");
+}
+
+// Links with underline accent
+.reveal a {
+  color: theme-color("aqua");
+  text-decoration: underline;
+  text-decoration-color: theme-color("blue");
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: theme-color("light_blue");
+  }
+}
+
+// Block quotes as terminal output
+.reveal blockquote {
+  background-color: theme-color("blue_gray");
+  border-left: 3px solid theme-color("purple");
+  padding: 1em;
+  font-style: normal;
+
+  &::before {
+    content: "$ ";
+    color: theme-color("light_green");
+  }
+}
+
+// Inline code styling
+.reveal code:not(pre code) {
+  background-color: theme-color("blue_gray");
+  color: theme-color("orange");
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+}
+
+// Table styling
+.reveal table {
+  border-collapse: collapse;
+
+  th {
+    background-color: theme-color("blue_gray");
+    color: theme-color("aqua");
+    border-bottom: 2px solid theme-color("blue");
+  }
+
+  td {
+    border-bottom: 1px solid theme-color("blue_gray");
+  }
+
+  tr:hover td {
+    background-color: theme-color("blue_gray");
+  }
+}
+
+// Cursor blink animation
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.2em;
+  background-color: theme-color("light_green");
+  animation: blink 1s infinite;
+  vertical-align: text-bottom;
+}

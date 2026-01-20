@@ -80,3 +80,106 @@ color: theme-color("blue");
     }
   }
 }
+
+// Syntax highlighting using theme colors
+.reveal pre code {
+  // Keywords (if, else, for, while, return, etc.)
+  .kw { color: theme-color("orange"); }
+
+  // Control flow (if, else, switch, etc.)
+  .cf { color: theme-color("orange"); }
+
+  // Data types (int, string, bool, etc.)
+  .dt { color: theme-color("aqua"); }
+
+  // Functions
+  .fu { color: theme-color("light_blue"); }
+
+  // Strings
+  .st { color: theme-color("light_green"); }
+  .vs { color: theme-color("light_green"); } // verbatim strings
+  .ss { color: theme-color("light_green"); } // special strings
+
+  // Numbers
+  .dv { color: theme-color("purple"); } // decimal values
+  .bn { color: theme-color("purple"); } // base N numbers
+  .fl { color: theme-color("purple"); } // floats
+
+  // Comments
+  .co { color: theme-color("gray"); }
+  .do { color: theme-color("gray"); } // documentation
+  .an { color: theme-color("gray"); } // annotation
+
+  // Constants
+  .cn { color: theme-color("purple"); }
+
+  // Built-in functions/objects
+  .bu { color: theme-color("blue"); }
+
+  // Variables
+  .va { color: theme-color("white"); }
+
+  // Operators
+  .op { color: theme-color("gray"); }
+
+  // Special characters
+  .sc { color: theme-color("red"); }
+  .ch { color: theme-color("red"); } // characters
+
+  // Imports/includes
+  .im { color: theme-color("blue"); }
+
+  // Attributes
+  .at { color: theme-color("aqua"); }
+
+  // Preprocessor
+  .pp { color: theme-color("red"); }
+
+  // Other/misc tokens
+  .ot { color: theme-color("aqua"); }
+
+  // Alerts/errors/warnings
+  .al { color: theme-color("red"); }
+  .er { color: theme-color("red"); }
+  .wa { color: theme-color("orange"); }
+}
+
+// Callouts using theme colors
+.reveal .callout {
+  background-color: theme-color("blue_gray");
+  border-left: 4px solid;
+
+  .callout-title {
+    font-weight: bold;
+  }
+
+  &.callout-note {
+    border-color: theme-color("blue");
+    .callout-icon::before { color: theme-color("blue"); }
+    .callout-title { color: theme-color("blue"); }
+  }
+
+  &.callout-tip {
+    border-color: theme-color("light_green");
+    .callout-icon::before { color: theme-color("light_green"); }
+    .callout-title { color: theme-color("light_green"); }
+  }
+
+  &.callout-warning {
+    border-color: theme-color("orange");
+    .callout-icon::before { color: theme-color("orange"); }
+    .callout-title { color: theme-color("orange"); }
+  }
+
+  &.callout-caution {
+    border-color: theme-color("red");
+    .callout-icon::before { color: theme-color("red"); }
+    .callout-title { color: theme-color("red"); }
+  }
+
+  &.callout-important {
+    border-color: theme-color("purple");
+    .callout-icon::before { color: theme-color("purple"); }
+    .callout-title { color: theme-color("purple"); }
+  }
+}

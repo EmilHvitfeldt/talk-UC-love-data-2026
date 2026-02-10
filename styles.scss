@@ -24,6 +24,7 @@ $colors: (
 
 $body-bg: theme-color("bg");
 $body-color: theme-color("white");
+$link-color: theme-color("orange");
 
 $font-family-sans-serif: monospace;
 
@@ -56,7 +57,7 @@ $font-family-sans-serif: monospace;
     color: theme-color("orange");
   }
   h3 {
-color: theme-color("blue");
+    color: theme-color("blue");
     &::before {
       content: "██ ";
     }
@@ -84,64 +85,116 @@ color: theme-color("blue");
 // Syntax highlighting using theme colors
 .reveal pre code {
   // Keywords (if, else, for, while, return, etc.)
-  .kw { color: theme-color("orange"); }
+  .kw {
+    color: theme-color("orange");
+  }
 
   // Control flow (if, else, switch, etc.)
-  .cf { color: theme-color("orange"); }
+  .cf {
+    color: theme-color("orange");
+  }
 
   // Data types (int, string, bool, etc.)
-  .dt { color: theme-color("aqua"); }
+  .dt {
+    color: theme-color("aqua");
+  }
 
   // Functions
-  .fu { color: theme-color("light_blue"); }
+  .fu {
+    color: theme-color("light_blue");
+  }
 
   // Strings
-  .st { color: theme-color("light_green"); }
-  .vs { color: theme-color("light_green"); } // verbatim strings
-  .ss { color: theme-color("light_green"); } // special strings
+  .st {
+    color: theme-color("light_green");
+  }
+  .vs {
+    color: theme-color("light_green");
+  } // verbatim strings
+  .ss {
+    color: theme-color("light_green");
+  } // special strings
 
   // Numbers
-  .dv { color: theme-color("purple"); } // decimal values
-  .bn { color: theme-color("purple"); } // base N numbers
-  .fl { color: theme-color("purple"); } // floats
+  .dv {
+    color: theme-color("purple");
+  } // decimal values
+  .bn {
+    color: theme-color("purple");
+  } // base N numbers
+  .fl {
+    color: theme-color("purple");
+  } // floats
 
   // Comments
-  .co { color: theme-color("gray"); }
-  .do { color: theme-color("gray"); } // documentation
-  .an { color: theme-color("gray"); } // annotation
+  .co {
+    color: theme-color("gray");
+  }
+  .do {
+    color: theme-color("gray");
+  } // documentation
+  .an {
+    color: theme-color("gray");
+  } // annotation
 
   // Constants
-  .cn { color: theme-color("purple"); }
+  .cn {
+    color: theme-color("purple");
+  }
 
   // Built-in functions/objects
-  .bu { color: theme-color("blue"); }
+  .bu {
+    color: theme-color("blue");
+  }
 
   // Variables
-  .va { color: theme-color("white"); }
+  .va {
+    color: theme-color("white");
+  }
 
   // Operators
-  .op { color: theme-color("gray"); }
+  .op {
+    color: theme-color("gray");
+  }
 
   // Special characters
-  .sc { color: theme-color("red"); }
-  .ch { color: theme-color("red"); } // characters
+  .sc {
+    color: theme-color("red");
+  }
+  .ch {
+    color: theme-color("red");
+  } // characters
 
   // Imports/includes
-  .im { color: theme-color("blue"); }
+  .im {
+    color: theme-color("blue");
+  }
 
   // Attributes
-  .at { color: theme-color("aqua"); }
+  .at {
+    color: theme-color("aqua");
+  }
 
   // Preprocessor
-  .pp { color: theme-color("red"); }
+  .pp {
+    color: theme-color("red");
+  }
 
   // Other/misc tokens
-  .ot { color: theme-color("aqua"); }
+  .ot {
+    color: theme-color("aqua");
+  }
 
   // Alerts/errors/warnings
-  .al { color: theme-color("red"); }
-  .er { color: theme-color("red"); }
-  .wa { color: theme-color("orange"); }
+  .al {
+    color: theme-color("red");
+  }
+  .er {
+    color: theme-color("red");
+  }
+  .wa {
+    color: theme-color("orange");
+  }
 }
 
 // Callouts using theme colors
@@ -155,32 +208,52 @@ color: theme-color("blue");
 
   &.callout-note {
     border-color: theme-color("blue");
-    .callout-icon::before { color: theme-color("blue"); }
-    .callout-title { color: theme-color("blue"); }
+    .callout-icon::before {
+      color: theme-color("blue");
+    }
+    .callout-title {
+      color: theme-color("blue");
+    }
   }
 
   &.callout-tip {
     border-color: theme-color("light_green");
-    .callout-icon::before { color: theme-color("light_green"); }
-    .callout-title { color: theme-color("light_green"); }
+    .callout-icon::before {
+      color: theme-color("light_green");
+    }
+    .callout-title {
+      color: theme-color("light_green");
+    }
   }
 
   &.callout-warning {
     border-color: theme-color("orange");
-    .callout-icon::before { color: theme-color("orange"); }
-    .callout-title { color: theme-color("orange"); }
+    .callout-icon::before {
+      color: theme-color("orange");
+    }
+    .callout-title {
+      color: theme-color("orange");
+    }
   }
 
   &.callout-caution {
     border-color: theme-color("red");
-    .callout-icon::before { color: theme-color("red"); }
-    .callout-title { color: theme-color("red"); }
+    .callout-icon::before {
+      color: theme-color("red");
+    }
+    .callout-title {
+      color: theme-color("red");
+    }
   }
 
   &.callout-important {
     border-color: theme-color("purple");
-    .callout-icon::before { color: theme-color("purple"); }
-    .callout-title { color: theme-color("purple"); }
+    .callout-icon::before {
+      color: theme-color("purple");
+    }
+    .callout-title {
+      color: theme-color("purple");
+    }
   }
 }
 
@@ -188,20 +261,6 @@ color: theme-color("blue");
 .reveal pre {
   background-color: theme-color("black");
   border: 1px solid theme-color("blue_gray");
-  border-radius: 4px;
-  padding-top: 2em;
-  position: relative;
-
-  // Terminal window dots
-  &::before {
-    content: "● ● ●";
-    position: absolute;
-    top: 0.5em;
-    left: 1em;
-    color: theme-color("gray");
-    font-size: 0.6em;
-    letter-spacing: 0.3em;
-  }
 }
 
 // Prompt-style list items
@@ -234,7 +293,6 @@ color: theme-color("blue");
   font-style: normal;
 
   &::before {
-    content: "$ ";
     color: theme-color("light_green");
   }
 }
@@ -268,8 +326,14 @@ color: theme-color("blue");
 
 // Cursor blink animation
 @keyframes blink {
-  0%, 50% { opacity: 1; }
-  51%, 100% { opacity: 0; }
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
 }
 
 .cursor {

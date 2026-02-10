@@ -4,7 +4,8 @@
       "WebFetch(domain:github.com)",
       "WebFetch(domain:raw.githubusercontent.com)",
       "WebFetch(domain:mfontanini.github.io)",
-      "WebFetch(domain:www.ssp.sh)"
+      "WebFetch(domain:www.ssp.sh)",
+      "WebFetch(domain:yardstick.tidymodels.org)"
     ]
   }
 }

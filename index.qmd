@@ -6,252 +6,358 @@ format:
     height: 720
     include-after-body: 
       - "all-the-js-code.html"
-pagetitle: Title of Talk
-title: terminal theme
-echo: false
+pagetitle: One Metric to Fool Yourself - A Cautionary Tale in Machine Learning Evaluation
+echo: TRUE
 code-line-numbers: false
 menu: false
 ---
 
-# Section
-
-## Headers
-
-Each header type can be styled differently.
-
-### Subheaders
-
-#### And more
-
-##### And more
-
-###### And more
-
-## Text Formatting
-
-This is **bold text** and this is *italic text*.
-
-This is ***bold and italic*** together.
-
-This is ~~strikethrough~~ text.
-
-Here is some `inline code` within a sentence.
-
-## Links
-
-Visit [Quarto](https://quarto.org) for more info.
-
-An automatic link: <https://github.com>
-
-## Lists {.smaller}
-
-### Unordered List
-
-- First item
-- Second item
-  - Nested item
-  - Another nested item
-    - Deeply nested
-- Third item
-
-### Ordered List
-
-1. First step
-2. Second step
-   1. Sub-step A
-   2. Sub-step B
-3. Third step
-
-## Code Blocks
-
-```python
-def hello_world():
-    """A simple greeting function."""
-    message = "Hello, World!"
-    print(message)
-    return message
-
-if __name__ == "__main__":
-    hello_world()
-```
-
-## Code with Highlighting
-
-```{.python code-line-numbers="2-4"}
-def calculate_sum(numbers):
-    total = 0
-    for num in numbers:
-        total += num
-    return total
-```
-
-## Multiple Languages
-
-### JavaScript
-
-```javascript
-const greet = (name) => {
-  console.log(`Hello, ${name}!`);
-};
-
-greet("World");
-```
-
-### R Code
-
-```r
-library(ggplot2)
-
-data <- data.frame(x = 1:10, y = rnorm(10))
-ggplot(data, aes(x, y)) +
-  geom_point() +
-  theme_minimal()
-```
-
-### Bash
-
-```bash
-#!/bin/bash
-echo "Current directory: $(pwd)"
-ls -la | head -5
-```
-
-## Block Quotes
-
-> This is a block quote. It can span multiple lines
-> and should have distinctive styling.
-
-> "The best way to predict the future is to invent it."
->
-> — Alan Kay
-
-## Callouts
-
-::: {.callout-note}
-This is a note callout for general information.
+::: {.r-fit-text .text-light_green}
+One Metric to Fool Yourself
 :::
 
-::: {.callout-tip}
-This is a tip callout for helpful suggestions.
+::: {.r-fit-text .text-light_blue}
+A Cautionary Tale in Machine Learning Evaluation
 :::
 
-::: {.callout-warning}
-This is a warning callout for important cautions.
-:::
+<br>
 
-::: {.callout-caution}
-This is a caution callout for critical warnings.
-:::
+Emil Hvitfeldt, Posit PBC
 
-::: {.callout-important}
-This is an important callout for key information.
-:::
+# Setting the stage
 
-## Tables
-
-| Language   | Typing     | Use Case        |
-|------------|------------|-----------------|
-| Python     | Dynamic    | Data Science    |
-| Rust       | Static     | Systems         |
-| JavaScript | Dynamic    | Web Development |
-| Go         | Static     | Cloud/Backend   |
-
-## Incremental Lists
-
-::: {.incremental}
-- First point appears
-- Then the second
-- Finally the third
-:::
-
-## Two Columns
-
-:::: {.columns}
-
-::: {.column width="50%"}
-### Left Column
-
-- Point one
-- Point two
-- Point three
-:::
-
-::: {.column width="50%"}
-### Right Column
-
-```python
-print("Right side code")
-```
-:::
-
-::::
-
-## Math Equations
-
-Inline math: $E = mc^2$
-
-Display math:
-
-$$
-\int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
-$$
-
-## Fragments / Animations
-
-::: {.fragment}
-This appears first
-:::
-
-::: {.fragment .highlight-blue}
-This appears second (highlighted)
-:::
-
-::: {.fragment .fade-in-then-out}
-This fades in then out
-:::
-
-## Speaker Notes
-
-This slide has speaker notes.
-
-::: {.notes}
-These are speaker notes that only appear in presenter view.
-Remember to mention the key points about terminal themes.
-:::
-
-## Colored Text Classes
-
-[Blue text]{.text-blue} and [orange text]{.text-orange}
-
-[Light green text]{.text-light_green} and [red text]{.text-red}
-
-[Purple text]{.text-purple} and [aqua text]{.text-aqua}
-
-## Background Color Test {.bg-blue_gray}
-
-This slide has a custom background color.
-
-## Stacked Headings Slide
-
-### First Point
-Content for first point
-
-### Second Point
-Content for second point
-
-### Third Point
-Content for third point
-
-## Code Output
+## ames data set
 
 ```{r}
-#| echo: true
-#| eval: true
-lm(mpg ~ disp, data = mtcars)
+library(tidymodels)
+glimpse(ames)
 ```
 
-## Final Slide
+## Data split
 
-### Thank You!
+```{r}
+set.seed(1234)
+ames_split <- initial_split(ames)
+ames_train <- training(ames_split)
+ames_test <- testing(ames_split)
+```
 
-Questions?
+## Our modeling task
+
+Predicting the `species` of based on physical and geographical features
+
+```{r}
+rec_spec <- recipe(Sale_Price ~ ., ames_train) |>
+  step_normalize(all_numeric_predictors()) |>
+  step_dummy(all_nominal_predictors())
+
+mod_spec <- boost_tree("regression", "xgboost")
+
+wf_spec <- workflow(rec_spec, mod_spec)
+
+wf_fit <- fit(wf_spec, ames_train)
+```
+
+## Not tidymodels specific
+
+<br> <br>
+
+we are using tidymodels 
+
+but this talk isn't about software 
+
+it is about decisions
+
+## 
+
+The previous example is very simplistic, The whole modeling workflow include but is not limted to:
+
+<br>
+
+- preprocessor
+- model
+- post processor
+
+<br>
+
+- hyperparameter tuning
+- performance metric
+
+## What are performance metrics
+
+<br>
+
+A computation, typically resulting in a singular numeric value representing how well the model predictions match known truths.
+
+<br>
+
+The choice of which one you choose should matter a lot,
+it is a reflection of what you are prioritizing,
+and it will affect what model you end up with.
+
+## root mean squared error
+
+$$
+\text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(truth_i - estimate_i)^2}
+$$
+
+<br>
+
+This is a classic regression metric.
+the square root doesn't do anything here beyond bringing back the units to the original scale
+
+## mean absolute error
+
+$$
+\text{MAE} = \frac{1}{n}\sum_{i=1}^{n}|truth_i - estimate_i|
+$$
+
+<br>
+
+The mean in both makes it so our metric is invariant to the number of observations we are evaluating with.
+
+## R Squared
+
+$$
+R^2 = 1 - \frac{\sum_{i=1}^{n}(truth_i - estimate_i)^2}{\sum_{i=1}^{n}(truth_i - \bar{truth})^2}
+$$
+
+<br>
+
+More a measurement of consistency and correlation and not of accuracy.
+
+<br>
+
+Notice that this value is something we want to maximize instead of minimize.
+
+## Assymetic metrics
+
+<br>
+
+::: fragment
+Is overpredicting the house price by $10,000 as bad as underpredicting by $10,000?
+:::
+
+<br><br>
+
+::: fragment
+Is overpredicting the house price by 5% as bad as underpredicting by 5%?
+:::
+
+## Assymetic metrics
+
+<br><br><br>
+
+Same more commonly known in classification settings as type 1 and type 2 errors
+
+## Assymetic metrics - marketing
+
+```{r}
+#| echo: false
+options <-factor(c("can't get pregnant", "not pregnant", "pregnant", "gave birth", "had a miscarriage"))
+crossing(truth = options, prediction = options) |>
+  conf_mat(truth, prediction) |>
+  autoplot() +
+  theme_minimal(base_size = 16)
+```
+
+## More than meets the eye
+
+### what do you think about a model that has 86% accuracy?
+
+- And it isn't an imbalanced modeling 
+- it depends
+
+<br>
+
+::: fragment
+but that is a model that doesn't work on Fridays.
+:::
+
+<br>
+
+::: fragment
+something that works on 96% of observations could be a model that never works on americans or blondes
+:::
+
+## Stratified performance
+
+We can calculate performance metrics on our data
+
+```{r}
+augment(wf_fit, ames_train) |>
+  mae(Sale_Price, .pred)
+```
+
+## Stratified performance
+
+but what about if we call it stratisfied by some other variable
+
+```{r}
+augment(wf_fit, ames_train) |>
+  group_by(Neighborhood) |>
+  mae(Sale_Price, .pred)
+```
+
+## Stratified performance
+
+Looking at each end of the spectrum
+
+```{r}
+augment(wf_fit, ames_train) |>
+  group_by(Neighborhood) |>
+  mae(Sale_Price, .pred) |>
+  arrange(.estimate) |>
+  slice(1:5, n() - (4:0))
+```
+
+# Look at your data and discover what is happening
+
+## Different metrics gives different orderings
+
+```{r}
+#| echo: false
+set <- metric_set(rmse, mae, rsq_trad)
+
+augment(wf_fit, ames_train) |>
+  group_by(Neighborhood) |>
+  set(Sale_Price, .pred) |>
+  mutate(.estimate = if_else(.metric == "rsq_trad", -.estimate, .estimate)) |>
+  mutate(rank = rank(.estimate), .by = .metric) |>
+  ggplot(aes(.metric, rank)) +
+  geom_point() +
+  geom_line(aes(group = Neighborhood)) +
+  theme_minimal(base_size = 16)
+``` 
+
+
+## Different metrics gives different orderings
+
+```{r}
+#| echo: false
+set <- metric_set(rmse, mae, rsq_trad)
+
+augment(wf_fit, ames_train) |>
+  group_by(Neighborhood) |>
+  set(Sale_Price, .pred) |>
+  mutate(.estimate = if_else(.metric == "rsq_trad", -.estimate, .estimate)) |>
+  mutate(order = rank(.estimate), .by = .metric) |>
+  mutate(highlight = Neighborhood == "Briardale") |>
+  ggplot(aes(.metric, order)) +
+  geom_point() +
+  geom_line(aes(group = Neighborhood, color = highlight)) +
+  theme_minimal(base_size = 16) +
+  scale_color_manual(values = c("grey70", "orange")) +
+  guides(color = "none")
+``` 
+
+# performance metrics is as much part of the modeling pipeline as the model or preprocessing
+
+# We need to think carefully about what we are working on
+
+# Fairness metrics
+
+## How do we define fairness?
+
+::: fragment
+
+> Definitions of fairness “are not mathematically or morally compatible in general.”
+
+Algorithmic Fairness: Choices, Assumptions, and Definitions
+
+Shira Mitchell, Eric Potash, Solon Barocas, Alexander D'Amour and Kristian Lum
+
+:::
+
+# Modeling is hard, and there is no way around it
+
+## fairness metrics in yardstick
+
+- `new_groupwise_metric()`
+    - Create groupwise metrics
+- `demographic_parity()`
+    - Demographic parity
+- `equalized_odds()`
+    - Equalized odds
+- `equal_opportunity()`
+    - Equal opportunity
+
+## Using `new_groupwise_metric()`
+ 
+```{r}
+max_rmse <- new_groupwise_metric(
+  fn = rmse,
+  name = "min_rmse",
+  aggregate = function(x) {max(x$.estimate)},
+  direction = "minimize"
+)
+
+max_rmse_Neighborhood <- max_rmse(Neighborhood)
+
+augment(wf_fit, ames_train) |>
+  max_rmse_Neighborhood(Sale_Price, .pred)
+```
+
+## Using `new_groupwise_metric()`
+ 
+```{r}
+high_mean_rmse <- new_groupwise_metric(
+  fn = rmse,
+  name = "high_mean_rmse",
+  aggregate = function(x) {mean(sort(x$.estimate, decreasing = TRUE)[1:5])},
+  direction = "minimize"
+)
+
+high_mean_rmse_Neighborhood <- high_mean_rmse(Neighborhood)
+
+augment(wf_fit, ames_train) |>
+  high_mean_rmse_Neighborhood(Sale_Price, .pred)
+```
+
+## Demographic parity
+
+Demographic parity is satisfied when a model's predictions have the same predicted positive rate across groups.
+
+<br>
+
+`demographic_parity()` is calculated as the difference between the largest and smallest value of `detection_prevalence()` across groups.
+
+<br>
+
+Demographic parity is sometimes referred to as group fairness, disparate impact, or statistical parity.
+
+## Equalized odds
+
+Equalized odds is satisfied when a model's predictions have the same false positive, true positive, false negative, and true negative rates across protected groups
+
+<br>
+
+`equalized_odds()` takes the maximum difference in range of `sens()` and `spec()` .estimates across groups.
+
+<br>
+
+Equalized odds is sometimes referred to as conditional procedure accuracy equality or disparate mistreatment.
+
+## Equal opportunity
+
+Equal opportunity is satisfied when a model's predictions have the same true positive and false negative rates across protected groups
+
+<br>
+
+`equal_opportunity()` is calculated as the difference between the largest and smallest value of sens() across groups.
+
+<br>
+
+Equal opportunity is sometimes referred to as equality of opportunity.
+
+## Goodhart's law
+
+> "When a measure becomes a target, it ceases to be a good measure"
+
+I would argue that modeling performance metrics are different enough to not be covered by this law, but we need to be careful
+
+# we have all seen badly written metrics that caused bad effects
+
+# but that doesn't mean you have to pick the simplest one and call it a day
+
+# Thank you

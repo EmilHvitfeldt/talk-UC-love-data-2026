@@ -9,7 +9,7 @@
 <link href="index_files/libs/quarto-html/quarto-syntax-highlighting-dark-707d8167ce6003fca903bfe2be84ab7f.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.8.25">
 
-  <title>Title of Talk</title>
+  <title>One Metric to Fool Yourself - A Cautionary Tale in Machine Learning Evaluation</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -94,7 +94,7 @@
     code span.vs { color: #abe338; } /* VerbatimString */
     code span.wa { color: #dcc6e0; } /* Warning */
   </style>
-  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-0a5d4018288863afd920d2d5ea749ad9.css">
+  <link rel="stylesheet" href="index_files/libs/revealjs/dist/theme/quarto-f0da961f8039aa439cbe98042f2e4392.css">
   <link href="index_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="index_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -191,315 +191,441 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">terminal theme</h1>
 
-<div class="quarto-title-authors">
+<section class="slide level2">
+
+<div class="r-fit-text text-light_green">
+<p>One Metric to Fool Yourself</p>
 </div>
-
+<div class="r-fit-text text-light_blue">
+<p>A Cautionary Tale in Machine Learning Evaluation</p>
+</div>
+<p><br></p>
+<p>Emil Hvitfeldt, Posit PBC</p>
 </section>
 <section>
-<section id="section" class="title-slide slide level1 center">
-<h1>Section</h1>
+<section id="setting-the-stage" class="title-slide slide level1 center">
+<h1>Setting the stage</h1>
 
 </section>
-<section id="headers" class="slide level2">
-<h2>Headers</h2>
-<p>Each header type can be styled differently.</p>
-<h3 id="subheaders">Subheaders</h3>
-<h4 id="and-more">And more</h4>
-<h5 id="and-more-1">And more</h5>
-<h6 id="and-more-2">And more</h6>
-</section>
-<section id="text-formatting" class="slide level2">
-<h2>Text Formatting</h2>
-<p>This is <strong>bold text</strong> and this is <em>italic text</em>.</p>
-<p>This is <strong><em>bold and italic</em></strong> together.</p>
-<p>This is <del>strikethrough</del> text.</p>
-<p>Here is some <code>inline code</code> within a sentence.</p>
-</section>
-<section id="links" class="slide level2">
-<h2>Links</h2>
-<p>Visit <a href="https://quarto.org">Quarto</a> for more info.</p>
-<p>An automatic link: <a href="https://github.com" class="uri">https://github.com</a></p>
-</section>
-<section id="lists" class="slide level2 smaller">
-<h2>Lists</h2>
-<h3 id="unordered-list">Unordered List</h3>
-<ul>
-<li>First item</li>
-<li>Second item
-<ul>
-<li>Nested item</li>
-<li>Another nested item
-<ul>
-<li>Deeply nested</li>
-</ul></li>
-</ul></li>
-<li>Third item</li>
-</ul>
-<h3 id="ordered-list">Ordered List</h3>
-<ol type="1">
-<li>First step</li>
-<li>Second step
-<ol type="1">
-<li>Sub-step A</li>
-<li>Sub-step B</li>
-</ol></li>
-<li>Third step</li>
-</ol>
-</section>
-<section id="code-blocks" class="slide level2">
-<h2>Code Blocks</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hello_world():</span>
-<span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""A simple greeting function."""</span></span>
-<span id="cb1-3"><a href="" aria-hidden="true" tabindex="-1"></a>    message <span class="op">=</span> <span class="st">"Hello, World!"</span></span>
-<span id="cb1-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(message)</span>
-<span id="cb1-5"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> message</span>
-<span id="cb1-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
-<span id="cb1-8"><a href="" aria-hidden="true" tabindex="-1"></a>    hello_world()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="code-with-highlighting" class="slide level2">
-<h2>Code with Highlighting</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-code-line-numbers="2-4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href=""></a><span class="kw">def</span> calculate_sum(numbers):</span>
-<span id="cb2-2"><a href=""></a>    total <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb2-3"><a href=""></a>    <span class="cf">for</span> num <span class="kw">in</span> numbers:</span>
-<span id="cb2-4"><a href=""></a>        total <span class="op">+=</span> num</span>
-<span id="cb2-5"><a href=""></a>    <span class="cf">return</span> total</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="multiple-languages" class="slide level2">
-<h2>Multiple Languages</h2>
-<h3 id="javascript">JavaScript</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> greet <span class="op">=</span> (name) <span class="kw">=&gt;</span> {</span>
-<span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="bu">console</span><span class="op">.</span><span class="fu">log</span>(<span class="vs">`Hello, </span><span class="sc">${</span>name<span class="sc">}</span><span class="vs">!`</span>)<span class="op">;</span></span>
-<span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span>
-<span id="cb3-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">greet</span>(<span class="st">"World"</span>)<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="r-code">R Code</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb4-2"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="" aria-hidden="true" tabindex="-1"></a>data <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="at">y =</span> <span class="fu">rnorm</span>(<span class="dv">10</span>))</span>
-<span id="cb4-4"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(data, <span class="fu">aes</span>(x, y)) <span class="sc">+</span></span>
-<span id="cb4-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb4-6"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="bash">Bash</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb5-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Current directory: </span><span class="va">$(</span><span class="bu">pwd</span><span class="va">)</span><span class="st">"</span></span>
-<span id="cb5-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-la</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="block-quotes" class="slide level2">
-<h2>Block Quotes</h2>
-<blockquote>
-<p>This is a block quote. It can span multiple lines and should have distinctive styling.</p>
-</blockquote>
-<blockquote>
-<p>“The best way to predict the future is to invent it.”</p>
-<p>— Alan Kay</p>
-</blockquote>
-</section>
-<section id="callouts" class="slide level2">
-<h2>Callouts</h2>
-<div class="callout callout-note callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Note</strong></p>
-</div>
-<div class="callout-content">
-<p>This is a note callout for general information.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-tip callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Tip</strong></p>
-</div>
-<div class="callout-content">
-<p>This is a tip callout for helpful suggestions.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-warning callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Warning</strong></p>
-</div>
-<div class="callout-content">
-<p>This is a warning callout for important cautions.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-caution callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Caution</strong></p>
-</div>
-<div class="callout-content">
-<p>This is a caution callout for critical warnings.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-important callout-titled callout-style-default">
-<div class="callout-body">
-<div class="callout-title">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<p><strong>Important</strong></p>
-</div>
-<div class="callout-content">
-<p>This is an important callout for key information.</p>
-</div>
-</div>
-</div>
-</section>
-<section id="tables" class="slide level2">
-<h2>Tables</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Language</th>
-<th>Typing</th>
-<th>Use Case</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Python</td>
-<td>Dynamic</td>
-<td>Data Science</td>
-</tr>
-<tr class="even">
-<td>Rust</td>
-<td>Static</td>
-<td>Systems</td>
-</tr>
-<tr class="odd">
-<td>JavaScript</td>
-<td>Dynamic</td>
-<td>Web Development</td>
-</tr>
-<tr class="even">
-<td>Go</td>
-<td>Static</td>
-<td>Cloud/Backend</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="incremental-lists" class="slide level2">
-<h2>Incremental Lists</h2>
-<ul>
-<li class="fragment">First point appears</li>
-<li class="fragment">Then the second</li>
-<li class="fragment">Finally the third</li>
-</ul>
-</section>
-<section id="two-columns" class="slide level2">
-<h2>Two Columns</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="left-column">Left Column</h3>
-<ul>
-<li>Point one</li>
-<li>Point two</li>
-<li>Point three</li>
-</ul>
-</div><div class="column" style="width:50%;">
-<h3 id="right-column">Right Column</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Right side code"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div></div>
-</section>
-<section id="math-equations" class="slide level2">
-<h2>Math Equations</h2>
-<p>Inline math: <span class="math inline">\(E = mc^2\)</span></p>
-<p>Display math:</p>
-<p><span class="math display">\[
-\int_{-\infty}^{\infty} e^{-x^2} dx = \sqrt{\pi}
-\]</span></p>
-</section>
-<section id="fragments-animations" class="slide level2">
-<h2>Fragments / Animations</h2>
-<div class="fragment">
-<p>This appears first</p>
-</div>
-<div class="fragment highlight-blue">
-<p>This appears second (highlighted)</p>
-</div>
-<div class="fragment fade-in-then-out">
-<p>This fades in then out</p>
-</div>
-</section>
-<section id="speaker-notes" class="slide level2">
-<h2>Speaker Notes</h2>
-<p>This slide has speaker notes.</p>
-<aside class="notes">
-<p>These are speaker notes that only appear in presenter view. Remember to mention the key points about terminal themes.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="colored-text-classes" class="slide level2">
-<h2>Colored Text Classes</h2>
-<p><span class="text-blue">Blue text</span> and <span class="text-orange">orange text</span></p>
-<p><span class="text-light_green">Light green text</span> and <span class="text-red">red text</span></p>
-<p><span class="text-purple">Purple text</span> and <span class="text-aqua">aqua text</span></p>
-</section>
-<section id="background-color-test" class="slide level2 bg-blue_gray">
-<h2>Background Color Test</h2>
-<p>This slide has a custom background color.</p>
-</section>
-<section id="stacked-headings-slide" class="slide level2">
-<h2>Stacked Headings Slide</h2>
-<h3 id="first-point">First Point</h3>
-<p>Content for first point</p>
-<h3 id="second-point">Second Point</h3>
-<p>Content for second point</p>
-<h3 id="third-point">Third Point</h3>
-<p>Content for third point</p>
-</section>
-<section id="code-output" class="slide level2">
-<h2>Code Output</h2>
+<section id="ames-data-set" class="slide level2">
+<h2>ames data set</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">lm</span>(mpg <span class="sc">~</span> disp, <span class="at">data =</span> mtcars)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidymodels)</span>
+<span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">glimpse</span>(ames)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>
-Call:
-lm(formula = mpg ~ disp, data = mtcars)
-
-Coefficients:
-(Intercept)         disp  
-   29.59985     -0.04122  </code></pre>
+<pre><code>Rows: 2,930
+Columns: 74
+$ MS_SubClass        &lt;fct&gt; One_Story_1946_and_Newer_All_Styles, One_Story_1946…
+$ MS_Zoning          &lt;fct&gt; Residential_Low_Density, Residential_High_Density, …
+$ Lot_Frontage       &lt;dbl&gt; 141, 80, 81, 93, 74, 78, 41, 43, 39, 60, 75, 0, 63,…
+$ Lot_Area           &lt;int&gt; 31770, 11622, 14267, 11160, 13830, 9978, 4920, 5005…
+$ Street             &lt;fct&gt; Pave, Pave, Pave, Pave, Pave, Pave, Pave, Pave, Pav…
+$ Alley              &lt;fct&gt; No_Alley_Access, No_Alley_Access, No_Alley_Access, …
+$ Lot_Shape          &lt;fct&gt; Slightly_Irregular, Regular, Slightly_Irregular, Re…
+$ Land_Contour       &lt;fct&gt; Lvl, Lvl, Lvl, Lvl, Lvl, Lvl, Lvl, HLS, Lvl, Lvl, L…
+$ Utilities          &lt;fct&gt; AllPub, AllPub, AllPub, AllPub, AllPub, AllPub, All…
+$ Lot_Config         &lt;fct&gt; Corner, Inside, Corner, Corner, Inside, Inside, Ins…
+$ Land_Slope         &lt;fct&gt; Gtl, Gtl, Gtl, Gtl, Gtl, Gtl, Gtl, Gtl, Gtl, Gtl, G…
+$ Neighborhood       &lt;fct&gt; North_Ames, North_Ames, North_Ames, North_Ames, Gil…
+$ Condition_1        &lt;fct&gt; Norm, Feedr, Norm, Norm, Norm, Norm, Norm, Norm, No…
+$ Condition_2        &lt;fct&gt; Norm, Norm, Norm, Norm, Norm, Norm, Norm, Norm, Nor…
+$ Bldg_Type          &lt;fct&gt; OneFam, OneFam, OneFam, OneFam, OneFam, OneFam, Twn…
+$ House_Style        &lt;fct&gt; One_Story, One_Story, One_Story, One_Story, Two_Sto…
+$ Overall_Cond       &lt;fct&gt; Average, Above_Average, Above_Average, Average, Ave…
+$ Year_Built         &lt;int&gt; 1960, 1961, 1958, 1968, 1997, 1998, 2001, 1992, 199…
+$ Year_Remod_Add     &lt;int&gt; 1960, 1961, 1958, 1968, 1998, 1998, 2001, 1992, 199…
+$ Roof_Style         &lt;fct&gt; Hip, Gable, Hip, Hip, Gable, Gable, Gable, Gable, G…
+$ Roof_Matl          &lt;fct&gt; CompShg, CompShg, CompShg, CompShg, CompShg, CompSh…
+$ Exterior_1st       &lt;fct&gt; BrkFace, VinylSd, Wd Sdng, BrkFace, VinylSd, VinylS…
+$ Exterior_2nd       &lt;fct&gt; Plywood, VinylSd, Wd Sdng, BrkFace, VinylSd, VinylS…
+$ Mas_Vnr_Type       &lt;fct&gt; Stone, None, BrkFace, None, None, BrkFace, None, No…
+$ Mas_Vnr_Area       &lt;dbl&gt; 112, 0, 108, 0, 0, 20, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6…
+$ Exter_Cond         &lt;fct&gt; Typical, Typical, Typical, Typical, Typical, Typica…
+$ Foundation         &lt;fct&gt; CBlock, CBlock, CBlock, CBlock, PConc, PConc, PConc…
+$ Bsmt_Cond          &lt;fct&gt; Good, Typical, Typical, Typical, Typical, Typical, …
+$ Bsmt_Exposure      &lt;fct&gt; Gd, No, No, No, No, No, Mn, No, No, No, No, No, No,…
+$ BsmtFin_Type_1     &lt;fct&gt; BLQ, Rec, ALQ, ALQ, GLQ, GLQ, GLQ, ALQ, GLQ, Unf, U…
+$ BsmtFin_SF_1       &lt;dbl&gt; 2, 6, 1, 1, 3, 3, 3, 1, 3, 7, 7, 1, 7, 3, 3, 1, 3, …
+$ BsmtFin_Type_2     &lt;fct&gt; Unf, LwQ, Unf, Unf, Unf, Unf, Unf, Unf, Unf, Unf, U…
+$ BsmtFin_SF_2       &lt;dbl&gt; 0, 144, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1120, 0…
+$ Bsmt_Unf_SF        &lt;dbl&gt; 441, 270, 406, 1045, 137, 324, 722, 1017, 415, 994,…
+$ Total_Bsmt_SF      &lt;dbl&gt; 1080, 882, 1329, 2110, 928, 926, 1338, 1280, 1595, …
+$ Heating            &lt;fct&gt; GasA, GasA, GasA, GasA, GasA, GasA, GasA, GasA, Gas…
+$ Heating_QC         &lt;fct&gt; Fair, Typical, Typical, Excellent, Good, Excellent,…
+$ Central_Air        &lt;fct&gt; Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, Y, …
+$ Electrical         &lt;fct&gt; SBrkr, SBrkr, SBrkr, SBrkr, SBrkr, SBrkr, SBrkr, SB…
+$ First_Flr_SF       &lt;int&gt; 1656, 896, 1329, 2110, 928, 926, 1338, 1280, 1616, …
+$ Second_Flr_SF      &lt;int&gt; 0, 0, 0, 0, 701, 678, 0, 0, 0, 776, 892, 0, 676, 0,…
+$ Gr_Liv_Area        &lt;int&gt; 1656, 896, 1329, 2110, 1629, 1604, 1338, 1280, 1616…
+$ Bsmt_Full_Bath     &lt;dbl&gt; 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 0, …
+$ Bsmt_Half_Bath     &lt;dbl&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, …
+$ Full_Bath          &lt;int&gt; 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 1, 1, 3, 2, …
+$ Half_Bath          &lt;int&gt; 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 0, …
+$ Bedroom_AbvGr      &lt;int&gt; 3, 2, 3, 3, 3, 3, 2, 2, 2, 3, 3, 3, 3, 2, 1, 4, 4, …
+$ Kitchen_AbvGr      &lt;int&gt; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …
+$ TotRms_AbvGrd      &lt;int&gt; 7, 5, 6, 8, 6, 7, 6, 5, 5, 7, 7, 6, 7, 5, 4, 12, 8,…
+$ Functional         &lt;fct&gt; Typ, Typ, Typ, Typ, Typ, Typ, Typ, Typ, Typ, Typ, T…
+$ Fireplaces         &lt;int&gt; 2, 0, 0, 2, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 0, 1, 0, …
+$ Garage_Type        &lt;fct&gt; Attchd, Attchd, Attchd, Attchd, Attchd, Attchd, Att…
+$ Garage_Finish      &lt;fct&gt; Fin, Unf, Unf, Fin, Fin, Fin, Fin, RFn, RFn, Fin, F…
+$ Garage_Cars        &lt;dbl&gt; 2, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 3, 2, …
+$ Garage_Area        &lt;dbl&gt; 528, 730, 312, 522, 482, 470, 582, 506, 608, 442, 4…
+$ Garage_Cond        &lt;fct&gt; Typical, Typical, Typical, Typical, Typical, Typica…
+$ Paved_Drive        &lt;fct&gt; Partial_Pavement, Paved, Paved, Paved, Paved, Paved…
+$ Wood_Deck_SF       &lt;int&gt; 210, 140, 393, 0, 212, 360, 0, 0, 237, 140, 157, 48…
+$ Open_Porch_SF      &lt;int&gt; 62, 0, 36, 0, 34, 36, 0, 82, 152, 60, 84, 21, 75, 0…
+$ Enclosed_Porch     &lt;int&gt; 0, 0, 0, 0, 0, 0, 170, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0…
+$ Three_season_porch &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, …
+$ Screen_Porch       &lt;int&gt; 0, 120, 0, 0, 0, 0, 0, 144, 0, 0, 0, 0, 0, 0, 140, …
+$ Pool_Area          &lt;int&gt; 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, …
+$ Pool_QC            &lt;fct&gt; No_Pool, No_Pool, No_Pool, No_Pool, No_Pool, No_Poo…
+$ Fence              &lt;fct&gt; No_Fence, Minimum_Privacy, No_Fence, No_Fence, Mini…
+$ Misc_Feature       &lt;fct&gt; None, None, Gar2, None, None, None, None, None, Non…
+$ Misc_Val           &lt;int&gt; 0, 0, 12500, 0, 0, 0, 0, 0, 0, 0, 0, 500, 0, 0, 0, …
+$ Mo_Sold            &lt;int&gt; 5, 6, 6, 4, 3, 6, 4, 1, 3, 6, 4, 3, 5, 2, 6, 6, 6, …
+$ Year_Sold          &lt;int&gt; 2010, 2010, 2010, 2010, 2010, 2010, 2010, 2010, 201…
+$ Sale_Type          &lt;fct&gt; WD , WD , WD , WD , WD , WD , WD , WD , WD , WD , W…
+$ Sale_Condition     &lt;fct&gt; Normal, Normal, Normal, Normal, Normal, Normal, Nor…
+$ Sale_Price         &lt;int&gt; 215000, 105000, 172000, 244000, 189900, 195500, 213…
+$ Longitude          &lt;dbl&gt; -93.61975, -93.61976, -93.61939, -93.61732, -93.638…
+$ Latitude           &lt;dbl&gt; 42.05403, 42.05301, 42.05266, 42.05125, 42.06090, 4…</code></pre>
 </div>
 </div>
 </section>
-<section id="final-slide" class="slide level2">
-<h2>Final Slide</h2>
-<h3 id="thank-you">Thank You!</h3>
-<p>Questions?</p>
+<section id="data-split" class="slide level2">
+<h2>Data split</h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1234</span>)</span>
+<span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a>ames_split <span class="ot">&lt;-</span> <span class="fu">initial_split</span>(ames)</span>
+<span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a>ames_train <span class="ot">&lt;-</span> <span class="fu">training</span>(ames_split)</span>
+<span id="cb3-4"><a href="" aria-hidden="true" tabindex="-1"></a>ames_test <span class="ot">&lt;-</span> <span class="fu">testing</span>(ames_split)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="our-modeling-task" class="slide level2">
+<h2>Our modeling task</h2>
+<p>Predicting the <code>species</code> of based on physical and geographical features</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-hidden="true" tabindex="-1"></a>rec_spec <span class="ot">&lt;-</span> <span class="fu">recipe</span>(Sale_Price <span class="sc">~</span> ., ames_train) <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_normalize</span>(<span class="fu">all_numeric_predictors</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb4-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">step_dummy</span>(<span class="fu">all_nominal_predictors</span>())</span>
+<span id="cb4-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="" aria-hidden="true" tabindex="-1"></a>mod_spec <span class="ot">&lt;-</span> <span class="fu">boost_tree</span>(<span class="st">"regression"</span>, <span class="st">"xgboost"</span>)</span>
+<span id="cb4-6"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="" aria-hidden="true" tabindex="-1"></a>wf_spec <span class="ot">&lt;-</span> <span class="fu">workflow</span>(rec_spec, mod_spec)</span>
+<span id="cb4-8"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="" aria-hidden="true" tabindex="-1"></a>wf_fit <span class="ot">&lt;-</span> <span class="fu">fit</span>(wf_spec, ames_train)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="not-tidymodels-specific" class="slide level2">
+<h2>Not tidymodels specific</h2>
+<p><br> <br></p>
+<p>we are using tidymodels</p>
+<p>but this talk isn’t about software</p>
+<p>it is about decisions</p>
+</section>
+<section id="section" class="slide level2">
+<h2></h2>
+<p>The previous example is very simplistic, The whole modeling workflow include but is not limted to:</p>
+<p><br></p>
+<ul>
+<li>preprocessor</li>
+<li>model</li>
+<li>post processor</li>
+</ul>
+<p><br></p>
+<ul>
+<li>hyperparameter tuning</li>
+<li>performance metric</li>
+</ul>
+</section>
+<section id="what-are-performance-metrics" class="slide level2">
+<h2>What are performance metrics</h2>
+<p><br></p>
+<p>A computation, typically resulting in a singular numeric value representing how well the model predictions match known truths.</p>
+<p><br></p>
+<p>The choice of which one you choose should matter a lot, it is a reflection of what you are prioritizing, and it will affect what model you end up with.</p>
+</section>
+<section id="root-mean-squared-error" class="slide level2">
+<h2>root mean squared error</h2>
+<p><span class="math display">\[
+\text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(truth_i - estimate_i)^2}
+\]</span></p>
+<p><br></p>
+<p>This is a classic regression metric. the square root doesn’t do anything here beyond bringing back the units to the original scale</p>
+</section>
+<section id="mean-absolute-error" class="slide level2">
+<h2>mean absolute error</h2>
+<p><span class="math display">\[
+\text{MAE} = \frac{1}{n}\sum_{i=1}^{n}|truth_i - estimate_i|
+\]</span></p>
+<p><br></p>
+<p>The mean in both makes it so our metric is invariant to the number of observations we are evaluating with.</p>
+</section>
+<section id="r-squared" class="slide level2">
+<h2>R Squared</h2>
+<p><span class="math display">\[
+R^2 = 1 - \frac{\sum_{i=1}^{n}(truth_i - estimate_i)^2}{\sum_{i=1}^{n}(truth_i - \bar{truth})^2}
+\]</span></p>
+<p><br></p>
+<p>More a measurement of consistency and correlation and not of accuracy.</p>
+<p><br></p>
+<p>Notice that this value is something we want to maximize instead of minimize.</p>
+</section>
+<section id="assymetic-metrics" class="slide level2">
+<h2>Assymetic metrics</h2>
+<p><br></p>
+<div class="fragment">
+<p>Is overpredicting the house price by $10,000 as bad as underpredicting by $10,000?</p>
+</div>
+<p><br><br></p>
+<div class="fragment">
+<p>Is overpredicting the house price by 5% as bad as underpredicting by 5%?</p>
+</div>
+</section>
+<section id="assymetic-metrics-1" class="slide level2">
+<h2>Assymetic metrics</h2>
+<p><br><br><br></p>
+<p>Same more commonly known in classification settings as type 1 and type 2 errors</p>
+</section>
+<section id="assymetic-metrics---marketing" class="slide level2">
+<h2>Assymetic metrics - marketing</h2>
 
+<img data-src="index_files/figure-revealjs/unnamed-chunk-4-1.png" width="960" class="r-stretch"></section>
+<section id="more-than-meets-the-eye" class="slide level2">
+<h2>More than meets the eye</h2>
+<h3 id="what-do-you-think-about-a-model-that-has-86-accuracy">what do you think about a model that has 86% accuracy?</h3>
+<ul>
+<li>And it isn’t an imbalanced modeling</li>
+<li>it depends</li>
+</ul>
+<p><br></p>
+<div class="fragment">
+<p>but that is a model that doesn’t work on Fridays.</p>
+</div>
+<p><br></p>
+<div class="fragment">
+<p>something that works on 96% of observations could be a model that never works on americans or blondes</p>
+</div>
+</section>
+<section id="stratified-performance" class="slide level2">
+<h2>Stratified performance</h2>
+<p>We can calculate performance metrics on our data</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">augment</span>(wf_fit, ames_train) <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mae</span>(Sale_Price, .pred)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 3
+  .metric .estimator .estimate
+  &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;
+1 mae     standard       8525.</code></pre>
+</div>
+</div>
+</section>
+<section id="stratified-performance-1" class="slide level2">
+<h2>Stratified performance</h2>
+<p>but what about if we call it stratisfied by some other variable</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">augment</span>(wf_fit, ames_train) <span class="sc">|&gt;</span></span>
+<span id="cb7-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Neighborhood) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mae</span>(Sale_Price, .pred)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 28 × 4
+   Neighborhood       .metric .estimator .estimate
+   &lt;fct&gt;              &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;
+ 1 North_Ames         mae     standard       7084.
+ 2 College_Creek      mae     standard       7819.
+ 3 Old_Town           mae     standard       8257.
+ 4 Edwards            mae     standard       9027.
+ 5 Somerset           mae     standard       9320.
+ 6 Northridge_Heights mae     standard      10127.
+ 7 Gilbert            mae     standard       7012.
+ 8 Sawyer             mae     standard       7679.
+ 9 Northwest_Ames     mae     standard       7899.
+10 Sawyer_West        mae     standard       7797.
+# ℹ 18 more rows</code></pre>
+</div>
+</div>
+</section>
+<section id="stratified-performance-2" class="slide level2">
+<h2>Stratified performance</h2>
+<p>Looking at each end of the spectrum</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">augment</span>(wf_fit, ames_train) <span class="sc">|&gt;</span></span>
+<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Neighborhood) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mae</span>(Sale_Price, .pred) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(.estimate) <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="fu">n</span>() <span class="sc">-</span> (<span class="dv">4</span><span class="sc">:</span><span class="dv">0</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 4
+   Neighborhood    .metric .estimator .estimate
+   &lt;fct&gt;           &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;
+ 1 Briardale       mae     standard       4834.
+ 2 Northpark_Villa mae     standard       6282.
+ 3 Gilbert         mae     standard       7012.
+ 4 North_Ames      mae     standard       7084.
+ 5 Meadow_Village  mae     standard       7445.
+ 6 Clear_Creek     mae     standard      11466.
+ 7 Blueste         mae     standard      12427.
+ 8 Northridge      mae     standard      12532.
+ 9 Landmark        mae     standard      13413.
+10 Green_Hills     mae     standard      28467.</code></pre>
+</div>
+</div>
 </section></section>
+<section>
+<section id="look-at-your-data-and-discover-what-is-happening" class="title-slide slide level1 center">
+<h1>Look at your data and discover what is happening</h1>
+
+</section>
+<section id="different-metrics-gives-different-orderings" class="slide level2">
+<h2>Different metrics gives different orderings</h2>
+
+<img data-src="index_files/figure-revealjs/unnamed-chunk-8-1.png" width="960" class="r-stretch"></section>
+<section id="different-metrics-gives-different-orderings-1" class="slide level2">
+<h2>Different metrics gives different orderings</h2>
+
+<img data-src="index_files/figure-revealjs/unnamed-chunk-9-1.png" width="960" class="r-stretch"></section></section>
+<section id="performance-metrics-is-as-much-part-of-the-modeling-pipeline-as-the-model-or-preprocessing" class="title-slide slide level1 center">
+<h1>performance metrics is as much part of the modeling pipeline as the model or preprocessing</h1>
+
+</section>
+
+<section id="we-need-to-think-carefully-about-what-we-are-working-on" class="title-slide slide level1 center">
+<h1>We need to think carefully about what we are working on</h1>
+
+</section>
+
+<section>
+<section id="fairness-metrics" class="title-slide slide level1 center">
+<h1>Fairness metrics</h1>
+
+</section>
+<section id="how-do-we-define-fairness" class="slide level2">
+<h2>How do we define fairness?</h2>
+<div class="fragment">
+<blockquote>
+<p>Definitions of fairness “are not mathematically or morally compatible in general.”</p>
+</blockquote>
+<p>Algorithmic Fairness: Choices, Assumptions, and Definitions</p>
+<p>Shira Mitchell, Eric Potash, Solon Barocas, Alexander D’Amour and Kristian Lum</p>
+</div>
+</section></section>
+<section>
+<section id="modeling-is-hard-and-there-is-no-way-around-it" class="title-slide slide level1 center">
+<h1>Modeling is hard, and there is no way around it</h1>
+
+</section>
+<section id="fairness-metrics-in-yardstick" class="slide level2">
+<h2>fairness metrics in yardstick</h2>
+<ul>
+<li><code>new_groupwise_metric()</code>
+<ul>
+<li>Create groupwise metrics</li>
+</ul></li>
+<li><code>demographic_parity()</code>
+<ul>
+<li>Demographic parity</li>
+</ul></li>
+<li><code>equalized_odds()</code>
+<ul>
+<li>Equalized odds</li>
+</ul></li>
+<li><code>equal_opportunity()</code>
+<ul>
+<li>Equal opportunity</li>
+</ul></li>
+</ul>
+</section>
+<section id="using-new_groupwise_metric" class="slide level2">
+<h2>Using <code>new_groupwise_metric()</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a>max_rmse <span class="ot">&lt;-</span> <span class="fu">new_groupwise_metric</span>(</span>
+<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">fn =</span> rmse,</span>
+<span id="cb11-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"min_rmse"</span>,</span>
+<span id="cb11-4"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">aggregate =</span> <span class="cf">function</span>(x) {<span class="fu">max</span>(x<span class="sc">$</span>.estimate)},</span>
+<span id="cb11-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">direction =</span> <span class="st">"minimize"</span></span>
+<span id="cb11-6"><a href="" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb11-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="" aria-hidden="true" tabindex="-1"></a>max_rmse_Neighborhood <span class="ot">&lt;-</span> <span class="fu">max_rmse</span>(Neighborhood)</span>
+<span id="cb11-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">augment</span>(wf_fit, ames_train) <span class="sc">|&gt;</span></span>
+<span id="cb11-11"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">max_rmse_Neighborhood</span>(Sale_Price, .pred)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  .metric  .by          .estimator .estimate
+  &lt;chr&gt;    &lt;chr&gt;        &lt;chr&gt;          &lt;dbl&gt;
+1 min_rmse Neighborhood standard      28682.</code></pre>
+</div>
+</div>
+</section>
+<section id="using-new_groupwise_metric-1" class="slide level2">
+<h2>Using <code>new_groupwise_metric()</code></h2>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a>high_mean_rmse <span class="ot">&lt;-</span> <span class="fu">new_groupwise_metric</span>(</span>
+<span id="cb13-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">fn =</span> rmse,</span>
+<span id="cb13-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">name =</span> <span class="st">"high_mean_rmse"</span>,</span>
+<span id="cb13-4"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">aggregate =</span> <span class="cf">function</span>(x) {<span class="fu">mean</span>(<span class="fu">sort</span>(x<span class="sc">$</span>.estimate, <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>])},</span>
+<span id="cb13-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">direction =</span> <span class="st">"minimize"</span></span>
+<span id="cb13-6"><a href="" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-8"><a href="" aria-hidden="true" tabindex="-1"></a>high_mean_rmse_Neighborhood <span class="ot">&lt;-</span> <span class="fu">high_mean_rmse</span>(Neighborhood)</span>
+<span id="cb13-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">augment</span>(wf_fit, ames_train) <span class="sc">|&gt;</span></span>
+<span id="cb13-11"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">high_mean_rmse_Neighborhood</span>(Sale_Price, .pred)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  .metric        .by          .estimator .estimate
+  &lt;chr&gt;          &lt;chr&gt;        &lt;chr&gt;          &lt;dbl&gt;
+1 high_mean_rmse Neighborhood standard      18007.</code></pre>
+</div>
+</div>
+</section>
+<section id="demographic-parity" class="slide level2">
+<h2>Demographic parity</h2>
+<p>Demographic parity is satisfied when a model’s predictions have the same predicted positive rate across groups.</p>
+<p><br></p>
+<p><code>demographic_parity()</code> is calculated as the difference between the largest and smallest value of <code>detection_prevalence()</code> across groups.</p>
+<p><br></p>
+<p>Demographic parity is sometimes referred to as group fairness, disparate impact, or statistical parity.</p>
+</section>
+<section id="equalized-odds" class="slide level2">
+<h2>Equalized odds</h2>
+<p>Equalized odds is satisfied when a model’s predictions have the same false positive, true positive, false negative, and true negative rates across protected groups</p>
+<p><br></p>
+<p><code>equalized_odds()</code> takes the maximum difference in range of <code>sens()</code> and <code>spec()</code> .estimates across groups.</p>
+<p><br></p>
+<p>Equalized odds is sometimes referred to as conditional procedure accuracy equality or disparate mistreatment.</p>
+</section>
+<section id="equal-opportunity" class="slide level2">
+<h2>Equal opportunity</h2>
+<p>Equal opportunity is satisfied when a model’s predictions have the same true positive and false negative rates across protected groups</p>
+<p><br></p>
+<p><code>equal_opportunity()</code> is calculated as the difference between the largest and smallest value of sens() across groups.</p>
+<p><br></p>
+<p>Equal opportunity is sometimes referred to as equality of opportunity.</p>
+</section>
+<section id="goodharts-law" class="slide level2">
+<h2>Goodhart’s law</h2>
+<blockquote>
+<p>“When a measure becomes a target, it ceases to be a good measure”</p>
+</blockquote>
+<p>I would argue that modeling performance metrics are different enough to not be covered by this law, but we need to be careful</p>
+</section></section>
+<section id="we-have-all-seen-badly-written-metrics-that-caused-bad-effects" class="title-slide slide level1 center">
+<h1>we have all seen badly written metrics that caused bad effects</h1>
+
+</section>
+
+<section id="but-that-doesnt-mean-you-have-to-pick-the-simplest-one-and-call-it-a-day" class="title-slide slide level1 center">
+<h1>but that doesn’t mean you have to pick the simplest one and call it a day</h1>
+
+</section>
+
+<section id="thank-you" class="title-slide slide level1 center">
+<h1>Thank you</h1>
+
+</section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
